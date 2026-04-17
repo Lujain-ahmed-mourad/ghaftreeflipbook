@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mystery of the Ghaf Tree Key — Flipbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5E6C8;
+    --deep-sand: #E8C98A;
+    --amber: #C8882A;
+    --rust: #A0522D;
+    --forest: #3B5E3A;
+    --forest-light: #5A8A58;
+    --sky: #7EB8D4;
+    --ink: #1C1A14;
+    --parchment: #FDF6E3;
+    --gold: #D4A017;
+    --shadow: rgba(28,26,20,0.18);
+    --page-w: 680px;
+    --page-h: 520px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: radial-gradient(ellipse at 50% 30%, #2C3E1F 0%, #1A2610 60%, #0D1508 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Crimson Pro', serif;
+    overflow-x: hidden;
+    padding: 20px;
+  }
+
+  /* Starfield */
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='40' cy='30' r='1' fill='%23fff' opacity='0.6'/%3E%3Ccircle cx='120' cy='80' r='0.8' fill='%23fff' opacity='0.4'/%3E%3Ccircle cx='200' cy='20' r='1.2' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='300' cy='60' r='0.9' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='360' cy='130' r='1' fill='%23fff' opacity='0.6'/%3E%3Ccircle cx='80' cy='180' r='0.7' fill='%23fff' opacity='0.3'/%3E%3Ccircle cx='250' cy='160' r='1.1' fill='%23fff' opacity='0.8'/%3E%3Ccircle cx='330' cy='200' r='0.6' fill='%23fff' opacity='0.4'/%3E%3Ccircle cx='150' cy='250' r='1' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='390' cy='270' r='0.9' fill='%23fff' opacity='0.6'/%3E%3Ccircle cx='60' cy='320' r='1.2' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='180' cy='350' r='0.8' fill='%23fff' opacity='0.4'/%3E%3Ccircle cx='290' cy='380' r='1' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='50' cy='390' r='0.7' fill='%23fff' opacity='0.3'/%3E%3C/svg%3E");
+  }
+
+  /* Title banner */
+  .title-banner {
+    position: relative; z-index: 10;
+    text-align: center;
+    margin-bottom: 28px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .title-banner .label {
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--deep-sand);
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+  .title-banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 900;
+    font-style: italic;
+    color: var(--sand);
+    text-shadow: 0 2px 20px rgba(212,160,23,0.4);
+    line-height: 1.1;
+  }
+  .title-banner h1 span { color: var(--gold); }
+
+  /* Book container */
+  .book-scene {
+    position: relative; z-index: 10;
+    perspective: 1800px;
+    width: min(var(--page-w), 96vw);
+  }
+
+  .book {
+    position: relative;
+    width: 100%;
+    height: var(--page-h);
+    transform-style: preserve-3d;
+  }
+
+  /* Pages */
+  .page {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px 18px 18px 4px;
+    background: var(--parchment);
+    backface-visibility: hidden;
+    transform-origin: left center;
+    transition: transform 0.75s cubic-bezier(0.645, 0.045, 0.355, 1.000), box-shadow 0.75s ease;
+    box-shadow: 4px 4px 28px var(--shadow), inset -4px 0 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page.flipped {
+    transform: rotateY(-180deg);
+    box-shadow: -4px 4px 28px var(--shadow);
+  }
+
+  .page-back {
+    transform: rotateY(180deg);
+    border-radius: 18px 4px 4px 18px;
+    background: var(--parchment);
+  }
+
+  /* Page texture overlay */
+  .page::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1;
+    border-radius: inherit;
+  }
+
+  /* Binding spine */
+  .spine {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 18px;
+    background: linear-gradient(180deg, var(--rust) 0%, var(--amber) 40%, var(--rust) 100%);
+    border-radius: 4px 0 0 4px;
+    z-index: 30;
+    box-shadow: inset -3px 0 6px rgba(0,0,0,0.2);
+  }
+  .spine::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      180deg, transparent 0px, transparent 28px,
+      rgba(0,0,0,0.12) 28px, rgba(0,0,0,0.12) 29px
+    );
+  }
+
+  /* Page content */
+  .page-inner {
+    position: relative; z-index: 2;
+    padding: 28px 32px 20px 36px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .page-number {
+    position: absolute;
+    bottom: 14px;
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    color: var(--rust);
+    opacity: 0.6;
+    letter-spacing: 1px;
+  }
+  .pg-left { left: 36px; }
+  .pg-right { right: 32px; }
+
+  /* Chapter label */
+  .chapter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 10px;
+  }
+  .chapter-tag::before, .chapter-tag::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--amber); opacity: 0.5;
+  }
+  .chapter-tag::before { display: none; }
+
+  /* Page titles */
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 27px);
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .page-title span { color: var(--rust); }
+
+  .page-subtitle {
+    font-size: 12px;
+    font-family: 'Special Elite', cursive;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px dashed rgba(200,136,42,0.3);
+  }
+
+  /* Body text */
+  .page-body {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #2C2416;
+    flex: 1;
+  }
+
+  .page-body p { margin-bottom: 10px; }
+
+  .page-body .dropcap::first-letter {
+    float: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5em;
+    line-height: 0.72;
+    margin: 0.08em 0.08em 0 0;
+    color: var(--rust);
+    font-weight: 900;
+  }
+
+  /* Quote box */
+  .quote-box {
+    background: linear-gradient(135deg, rgba(200,136,42,0.1) 0%, rgba(245,230,200,0.6) 100%);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--rust);
+  }
+
+  /* Character card */
+  .char-cards {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .char-card {
+    flex: 1;
+    background: linear-gradient(160deg, rgba(59,94,58,0.08) 0%, rgba(245,230,200,0.5) 100%);
+    border: 1.5px solid rgba(200,136,42,0.3);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .char-card .char-icon { font-size: 26px; margin-bottom: 6px; }
+  .char-card .char-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--rust);
+    margin-bottom: 4px;
+  }
+  .char-card .char-trait {
+    font-size: 12.5px;
+    color: #3D3020;
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  /* Setting box */
+  .setting-box {
+    background: linear-gradient(160deg, rgba(126,184,212,0.12) 0%, rgba(245,230,200,0.4) 100%);
+    border: 1.5px solid rgba(126,184,212,0.4);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .setting-box::after {
+    content: '🌴';
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 32px; opacity: 0.15;
+  }
+  .setting-box .setting-label {
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 5px;
+  }
+
+  /* Problem/Solution split */
+  .ps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .ps-block {
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .ps-block.problem {
+    background: linear-gradient(160deg, rgba(160,82,45,0.1) 0%, rgba(245,230,200,0.5) 100%);
+    border: 1.5px solid rgba(160,82,45,0.3);
+  }
+  .ps-block.solution {
+    background: linear-gradient(160deg, rgba(59,94,58,0.1) 0%, rgba(245,230,200,0.5) 100%);
+    border: 1.5px solid rgba(59,94,58,0.3);
+  }
+  .ps-block .ps-icon { font-size: 22px; margin-bottom: 4px; }
+  .ps-block .ps-label {
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .problem .ps-label { color: var(--rust); }
+  .solution .ps-label { color: var(--forest-light); }
+  .ps-block p { font-size: 13.5px; line-height: 1.5; color: #2C2416; }
+
+  /* Timeline plot */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 6px;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 17px; top: 24px; bottom: 24px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--amber), var(--forest-light));
+    opacity: 0.4;
+  }
+  .t-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 6px 0;
+  }
+  .t-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    position: relative; z-index: 2;
+  }
+  .t-dot.begin { background: rgba(200,136,42,0.2); border: 2px solid var(--amber); }
+  .t-dot.mid   { background: rgba(126,184,212,0.2); border: 2px solid var(--sky); }
+  .t-dot.end   { background: rgba(59,94,58,0.2); border: 2px solid var(--forest-light); }
+  .t-text .t-label {
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .t-text .t-end-label { color: var(--forest-light); }
+  .t-text p { font-size: 13.5px; line-height: 1.5; color: #2C2416; }
+
+  /* Cover page */
+  .cover-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #3B5E3A 0%, #2C4A2A 35%, #1E3318 100%);
+    border-radius: 4px 18px 18px 4px;
+    overflow: hidden;
+  }
+  .cover-bg .tree-art {
+    position: absolute;
+    right: -10px; bottom: -10px;
+    font-size: 220px; line-height: 1;
+    opacity: 0.07;
+    filter: blur(1px);
+    transform: scaleX(-1);
+  }
+  .cover-bg .key-art {
+    position: absolute;
+    left: 50%; top: 38%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    opacity: 0.9;
+    filter: drop-shadow(0 4px 24px rgba(212,160,23,0.6));
+    animation: glow 2.5s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { filter: drop-shadow(0 4px 24px rgba(212,160,23,0.4)); }
+    to   { filter: drop-shadow(0 4px 40px rgba(212,160,23,0.9)); }
+  }
+  .cover-content {
+    position: relative; z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    text-align: center;
+  }
+  .cover-label {
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(245,230,200,0.5);
+    margin-bottom: 16px;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(26px, 4vw, 36px);
+    color: var(--sand);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 16px rgba(212,160,23,0.3);
+  }
+  .cover-title span { color: var(--gold); }
+  .cover-divider {
+    width: 80px; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 14px auto;
+  }
+  .cover-sub {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(245,230,200,0.7);
+    max-width: 280px;
+    line-height: 1.6;
+  }
+  .cover-corner {
+    position: absolute;
+    font-family: 'Special Elite', cursive;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(245,230,200,0.3);
+    text-transform: uppercase;
+  }
+  .cover-corner.br { bottom: 18px; right: 28px; }
+
+  /* Back cover */
+  .back-cover-bg {
+    background: linear-gradient(160deg, #2C3E1F 0%, #1A2610 100%);
+  }
+
+  /* Navigation */
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 22px;
+    position: relative; z-index: 10;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .nav-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(245,230,200,0.1);
+    border: 1.5px solid rgba(245,230,200,0.2);
+    color: var(--sand);
+    font-family: 'Special Elite', cursive;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+  }
+  .nav-btn:hover:not(:disabled) {
+    background: rgba(212,160,23,0.2);
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
+  .nav-btn:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+  }
+
+  .page-indicator {
+    font-family: 'Special Elite', cursive;
+    font-size: 12px;
+    color: rgba(245,230,200,0.5);
+    letter-spacing: 3px;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  /* Progress dots */
+  .progress-dots {
+    display: flex; gap: 8px;
+    margin-top: 14px;
+    justify-content: center;
+    position: relative; z-index: 10;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(245,230,200,0.2);
+    border: 1.5px solid rgba(245,230,200,0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .dot.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.3);
+  }
+  .dot:hover { border-color: var(--gold); }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-enter { animation: pageReveal 0.5s ease both; }
+  @keyframes pageReveal {
+    from { opacity: 0; transform: translateX(8px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Horizontal rule decoration */
+  .deco-rule {
+    display: flex; align-items: center; gap: 10px;
+    margin: 10px 0;
+    color: var(--amber); opacity: 0.5;
+    font-size: 11px;
+  }
+  .deco-rule::before, .deco-rule::after {
+    content: ''; flex: 1; height: 1px; background: var(--amber);
+  }
+
+  /* Key icon */
+  .key-inline {
+    display: inline-block;
+    font-size: 1.1em;
+    transform: rotate(-30deg);
+    filter: drop-shadow(0 1px 3px rgba(212,160,23,0.4));
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="title-banner">
+  <div class="label">Grade 7D Lujain Ahmed · Narrative Writing</div>
+  <h1>The Mystery of the<br><span>Ghaf Tree Key</span></h1>
+</div>
+
+<div class="book-scene">
+  <div class="book" id="book">
+    <div class="spine"></div>
+
+    <!-- PAGE 0: COVER -->
+    <div class="page" id="page-0" style="z-index:10">
+      <div class="cover-bg">
+        <div class="tree-art">🌳</div>
+        <div class="key-art">🗝️</div>
+        <div class="cover-content">
+          <div class="cover-label">A Short Story</div>
+          <div class="cover-title">The Mystery of<br>the <span>Ghaf Tree</span><br>Key</div>
+          <div class="cover-divider"></div>
+          <div class="cover-sub">"Some keys don't open doors — they open adventures you never expected."</div>
+        </div>
+        <div class="cover-corner br">Open to begin →</div>
+      </div>
+    </div>
+
+    <!-- PAGE 1: SETTING & CHARACTERS -->
+    <div class="page" id="page-1" style="z-index:9; display:none">
+      <div class="page-inner">
+        <div class="chapter-tag">Chapter One</div>
+        <div class="page-title">The <span>World</span> &amp; Its People</div>
+        <div class="page-subtitle">Setting · Characters</div>
+
+        <div class="setting-box">
+          <div class="setting-label">📍 Where &amp; When</div>
+          <div class="page-body" style="margin-bottom:0">A quiet, sun-drenched park in the UAE on an early morning. A giant, ancient <em>Ghaf tree</em> with low-hanging, welcoming branches stands at the heart of it all.</div>
+        </div>
+
+        <div class="char-cards">
+          <div class="char-card">
+            <div class="char-icon">🧒</div>
+            <div class="char-name">Me</div>
+            <div class="char-trait">Curious and observant — always noticing what others overlook.</div>
+          </div>
+          <div class="char-card">
+            <div class="char-icon">🧓</div>
+            <div class="char-name">The Old Man</div>
+            <div class="char-trait">Kind yet mysterious — traditional dress, walking stick, and knowing eyes.</div>
+          </div>
+          <div class="char-card">
+            <div class="char-icon">🐦</div>
+            <div class="char-name">The Bird</div>
+            <div class="char-trait">Fast and mischievous — drawn to anything that glitters.</div>
+          </div>
+        </div>
+
+        <div class="page-number pg-right">pg. 1</div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: BEGINNING -->
+    <div class="page" id="page-2" style="z-index:8; display:none">
+      <div class="page-inner">
+        <div class="chapter-tag">Chapter Two</div>
+        <div class="page-title">Something <span>Shines</span></div>
+        <div class="page-subtitle">Beginning · Rising Action</div>
+
+        <div class="page-body">
+          <p class="dropcap">I am walking in the park when I spot something shining under the tree. I pick up a silver key and feel a strange tingle in my hand.</p>
+          <div class="quote-box">"The key was cold, but somehow it felt like it had been waiting — waiting just for me."</div>
+          <p>The silver surface catches the early morning light, throwing tiny reflections across the sand. Every instinct tells me this is no ordinary lost item. But before I can think further — a blur of feathers and speed changes everything.</p>
+        </div>
+
+        <div class="page-number pg-right">pg. 2</div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: MIDDLE -->
+    <div class="page" id="page-3" style="z-index:7; display:none">
+      <div class="page-inner">
+        <div class="chapter-tag">Chapter Three</div>
+        <div class="page-title">The <span>Chase</span> Begins</div>
+        <div class="page-subtitle">Middle · Conflict Peaks</div>
+
+        <div class="page-body">
+          <p class="dropcap">A colourful bird suddenly dives at me! I run toward the garden gate to protect the key. I run into an old man who seems to know what the key is.</p>
+        </div>
+
+        <div class="ps-grid">
+          <div class="ps-block problem">
+            <div class="ps-icon">⚠️</div>
+            <div class="ps-label">The Problem</div>
+            <p>I find a strange, glowing silver key with a fast-moving bird that tries to steal it from me.</p>
+          </div>
+          <div class="ps-block solution">
+            <div class="ps-icon">🤝</div>
+            <div class="ps-label">Unexpected Help</div>
+            <p>The old man appears as if called by fate — he recognises the key immediately.</p>
+          </div>
+        </div>
+
+        <div class="page-number pg-right">pg. 3</div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: END & RESOLUTION -->
+    <div class="page" id="page-4" style="z-index:6; display:none">
+      <div class="page-inner">
+        <div class="chapter-tag">Chapter Four</div>
+        <div class="page-title">The <span>Resolution</span></div>
+        <div class="page-subtitle">Ending · Plot Arc</div>
+
+        <div class="timeline">
+          <div class="t-step">
+            <div class="t-dot begin">🗣️</div>
+            <div class="t-text">
+              <span class="t-label">The Old Man Speaks</span>
+              <p>He tells me the key belongs to him. I laugh, decide to keep it, and head home — looking at every old lock I pass to see if it fits.</p>
+            </div>
+          </div>
+          <div class="t-step">
+            <div class="t-dot mid">🐦</div>
+            <div class="t-text">
+              <span class="t-label">The Bird's Secret</span>
+              <p>I safely escape the bird and realise that even if I don't find the lock today, the key has already brought me a mysterious adventure.</p>
+            </div>
+          </div>
+          <div class="t-step">
+            <div class="t-dot end">✨</div>
+            <div class="t-text">
+              <span class="t-label t-end-label">The Moral</span>
+              <p>Some journeys are about the search, not the answer. The Ghaf tree gave me more than a key — it gave me a story.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-number pg-right">pg. 4</div>
+      </div>
+    </div>
+
+    <!-- PAGE 5: LITERARY DEVICES -->
+    <div class="page" id="page-5" style="z-index:5; display:none">
+      <div class="page-inner">
+        <div class="chapter-tag">Writer's Toolkit</div>
+        <div class="page-title"><span>Literary</span> Devices</div>
+        <div class="page-subtitle">Techniques to Enrich Your Story</div>
+
+        <div class="page-body" style="font-size:14px">
+          <div class="ps-grid" style="grid-template-columns:1fr 1fr; gap:8px">
+            <div class="char-card" style="text-align:left; padding:10px 12px">
+              <div class="char-name">🔮 Foreshadowing</div>
+              <div class="char-trait">"strange tingle in my hand" hints that the key holds special power.</div>
+            </div>
+            <div class="char-card" style="text-align:left; padding:10px 12px">
+              <div class="char-name">🖼️ Imagery</div>
+              <div class="char-trait">The Ghaf tree, silver reflections, and morning light paint a vivid scene.</div>
+            </div>
+            <div class="char-card" style="text-align:left; padding:10px 12px">
+              <div class="char-name">🧩 Conflict</div>
+              <div class="char-trait">Person vs. Nature (the bird), Person vs. Self (should I keep the key?).</div>
+            </div>
+            <div class="char-card" style="text-align:left; padding:10px 12px">
+              <div class="char-name">🔑 Symbolism</div>
+              <div class="char-trait">The key = opportunity, mystery, and the start of an unexpected journey.</div>
+            </div>
+          </div>
+
+          <div class="quote-box" style="margin-top:10px; font-size:14px">
+            💡 <strong>Writer's Tip:</strong> Every object in a story can become a <em>symbol</em>. Ask yourself — what does this item reveal about character or theme?
+          </div>
+        </div>
+
+        <div class="page-number pg-right">pg. 5</div>
+      </div>
+    </div>
+
+    <!-- PAGE 6: BACK COVER -->
+    <div class="page" id="page-6" style="z-index:4; display:none">
+      <div class="cover-bg back-cover-bg" style="border-radius: 4px 18px 18px 4px;">
+        <div class="cover-content">
+          <div style="font-size:56px; margin-bottom:16px; animation: glow 2.5s ease-in-out infinite alternate">🌴</div>
+          <div class="cover-label">End of Flipbook</div>
+          <div class="cover-title" style="font-size:22px">Story Complete</div>
+          <div class="cover-divider"></div>
+          <div class="cover-sub">
+            You've journeyed through setting, characters, conflict, rising action, climax, and resolution.<br><br>
+            <strong style="color: var(--gold); font-family: 'Special Elite', cursive; letter-spacing:2px; font-size:12px">Now it's your turn to write the next chapter.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .book -->
+</div><!-- end .book-scene -->
+
+<!-- Navigation -->
+<div class="nav-row">
+  <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Prev</button>
+  <div class="page-indicator" id="pageIndicator">Cover</div>
+  <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+</div>
+
+<div class="progress-dots" id="progressDots"></div>
+
+<script>
+  const pages = ['page-0','page-1','page-2','page-3','page-4','page-5','page-6'];
+  const pageLabels = ['Cover','Ch. 1','Ch. 2','Ch. 3','Ch. 4','Toolkit','The End'];
+  let current = 0;
+
+  const dotsEl = document.getElementById('progressDots');
+  pages.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+
+  function showPage(idx) {
+    pages.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (i === idx) {
+        el.style.display = '';
+        el.style.zIndex = 20;
+        el.classList.add('page-enter');
+        setTimeout(() => el.classList.remove('page-enter'), 600);
+      } else if (i < idx) {
+        el.style.display = '';
+        el.style.zIndex = i;
+      } else {
+        el.style.display = 'none';
+        el.style.zIndex = pages.length - i;
+      }
+    });
+    document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+    document.getElementById('pageIndicator').textContent = pageLabels[idx];
+    document.getElementById('prevBtn').disabled = idx === 0;
+    document.getElementById('nextBtn').disabled = idx === pages.length - 1;
+  }
+
+  function changePage(dir) {
+    const next = current + dir;
+    if (next < 0 || next >= pages.length) return;
+    current = next;
+    showPage(current);
+  }
+
+  function goTo(idx) { current = idx; showPage(idx); }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changePage(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changePage(-1);
+  });
+
+  showPage(0);
+</script>
+</body>
+</html>
