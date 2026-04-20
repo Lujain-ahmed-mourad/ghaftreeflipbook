@@ -548,6 +548,81 @@
     transform: rotate(-30deg);
     filter: drop-shadow(0 1px 3px rgba(212,160,23,0.4));
   }
+
+  /* ── Vintage Polaroid Illustration ─────────────────────── */
+  .page-illustration {
+    display: block;
+    width: 100%;
+    height: 108px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 2px;
+    /* Polaroid frame */
+    background: #fff;
+    padding: 5px 5px 22px 5px;
+    box-shadow:
+      0 2px 8px rgba(28,26,20,0.22),
+      0 0 0 1px rgba(180,150,90,0.18),
+      inset 0 0 0 1px rgba(255,255,255,0.6);
+    /* Sepia / aged-film tint */
+    filter: sepia(28%) contrast(1.06) brightness(0.97) saturate(0.88);
+    margin-bottom: 10px;
+    /* Subtle tilt for character */
+    transform: rotate(-0.6deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+  .page-illustration:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow:
+      0 6px 22px rgba(28,26,20,0.28),
+      0 0 0 1px rgba(212,160,23,0.35);
+    filter: sepia(10%) contrast(1.08) brightness(1.0) saturate(1.0);
+  }
+  /* Polaroid caption strip (the white bottom bar uses the alt text via ::after) */
+  .illus-wrap {
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .illus-wrap .illus-caption {
+    font-family: 'Special Elite', cursive;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--rust);
+    opacity: 0.65;
+    text-align: center;
+    margin-top: -6px;   /* tucks under the polaroid bottom-white */
+    margin-bottom: 4px;
+  }
+
+  /* Float-right variant for text-heavy pages */
+  .page-illustration.float-right {
+    float: right;
+    width: 140px;
+    height: 96px;
+    margin: 0 0 8px 14px;
+    transform: rotate(1.2deg);
+  }
+  .page-illustration.float-right:hover { transform: rotate(0deg) scale(1.03); }
+
+  /* Back-cover full-bleed illustration */
+  .back-illus {
+    width: calc(100% + 0px);
+    height: 180px;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    filter: sepia(40%) contrast(0.92) brightness(0.75) saturate(0.7);
+    border-radius: 0;
+    margin: 0;
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 40%, black 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 40%, black 100%);
+  }
+  /* Clearfix for float pages */
+  .cf::after { content:''; display:table; clear:both; }
 </style>
 </head>
 <body>
@@ -585,6 +660,65 @@
         <div class="page-title">The <span>World</span> &amp; Its People</div>
         <div class="page-subtitle">Setting · Characters</div>
 
+        <div class="illus-wrap">
+          <svg class="page-illustration" viewBox="0 0 620 100" xmlns="http://www.w3.org/2000/svg" style="height:108px;width:100%;display:block;">
+            <!-- Sky gradient - dawn -->
+            <defs>
+              <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F7C97A"/><stop offset="55%" stop-color="#F9E4B5"/><stop offset="100%" stop-color="#E8D5A0"/></linearGradient>
+              <linearGradient id="ground1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C8A84B"/><stop offset="100%" stop-color="#A07830"/></linearGradient>
+              <radialGradient id="sun1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE680"/><stop offset="100%" stop-color="#FFB830" stop-opacity="0"/></radialGradient>
+            </defs>
+            <!-- Sky -->
+            <rect width="620" height="100" fill="url(#sky1)"/>
+            <!-- Sun glow -->
+            <ellipse cx="90" cy="38" rx="30" ry="30" fill="url(#sun1)" opacity="0.7"/>
+            <circle cx="90" cy="38" r="13" fill="#FFD040" opacity="0.9"/>
+            <!-- Distant dunes -->
+            <ellipse cx="520" cy="82" rx="160" ry="28" fill="#D4A55A" opacity="0.5"/>
+            <ellipse cx="80" cy="86" rx="120" ry="22" fill="#C89040" opacity="0.4"/>
+            <!-- Ground -->
+            <rect x="0" y="74" width="620" height="26" fill="url(#ground1)"/>
+            <!-- Path -->
+            <ellipse cx="310" cy="80" rx="38" ry="6" fill="#E8C870" opacity="0.6"/>
+            <!-- Ghaf tree - large, central -->
+            <rect x="298" y="28" width="9" height="48" fill="#7A5A2A"/>
+            <!-- Trunk texture -->
+            <rect x="300" y="42" width="3" height="30" fill="#6A4A1A" opacity="0.4"/>
+            <!-- Main canopy - layered circles for dense Ghaf look -->
+            <ellipse cx="303" cy="24" rx="42" ry="22" fill="#3D6B35"/>
+            <ellipse cx="290" cy="20" rx="28" ry="18" fill="#4A8040"/>
+            <ellipse cx="318" cy="22" rx="26" ry="16" fill="#3A6830"/>
+            <ellipse cx="303" cy="14" rx="22" ry="14" fill="#5A9048"/>
+            <!-- Hanging branch tips -->
+            <line x1="268" y1="32" x2="258" y2="48" stroke="#3D6B35" stroke-width="2" stroke-linecap="round"/>
+            <line x1="340" y1="34" x2="350" y2="50" stroke="#3D6B35" stroke-width="2" stroke-linecap="round"/>
+            <line x1="280" y1="38" x2="272" y2="54" stroke="#4A7838" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Small shrubs -->
+            <ellipse cx="180" cy="74" rx="22" ry="10" fill="#4A7030" opacity="0.7"/>
+            <ellipse cx="168" cy="72" rx="14" ry="8" fill="#5A8038" opacity="0.7"/>
+            <ellipse cx="440" cy="75" rx="18" ry="9" fill="#4A7030" opacity="0.6"/>
+            <!-- Distant small tree left -->
+            <rect x="148" y="52" width="5" height="22" fill="#8A6A30" opacity="0.7"/>
+            <ellipse cx="150" cy="48" rx="16" ry="12" fill="#3A6028" opacity="0.65"/>
+            <!-- Distant small tree right -->
+            <rect x="470" y="55" width="4" height="20" fill="#8A6A30" opacity="0.6"/>
+            <ellipse cx="472" cy="51" rx="14" ry="10" fill="#3A6028" opacity="0.6"/>
+            <!-- Park bench -->
+            <rect x="400" y="68" width="30" height="4" rx="2" fill="#A07840"/>
+            <rect x="403" y="72" width="3" height="5" fill="#8A6030"/>
+            <rect x="424" y="72" width="3" height="5" fill="#8A6030"/>
+            <!-- Morning birds (V shapes) -->
+            <path d="M200 22 Q204 19 208 22" stroke="#8B6030" stroke-width="1.2" fill="none"/>
+            <path d="M215 17 Q218 14 221 17" stroke="#8B6030" stroke-width="1.2" fill="none"/>
+            <path d="M540 30 Q543 27 546 30" stroke="#8B6030" stroke-width="1" fill="none"/>
+            <!-- Light rays from sun -->
+            <line x1="90" y1="38" x2="50" y2="10" stroke="#FFE080" stroke-width="1" opacity="0.3"/>
+            <line x1="90" y1="38" x2="130" y2="8" stroke="#FFE080" stroke-width="1" opacity="0.3"/>
+            <line x1="90" y1="38" x2="110" y2="60" stroke="#FFE080" stroke-width="0.8" opacity="0.2"/>
+          </svg>
+          <div class="illus-caption">📍 UAE · Early Morning · The Ghaf Park</div>
+        </div>
+
         <div class="setting-box">
           <div class="setting-label">📍 Where &amp; When</div>
           <div class="page-body" style="margin-bottom:0">A quiet, sun-drenched park in the UAE on an early morning. A giant, ancient <em>Ghaf tree</em> with low-hanging, welcoming branches stands at the heart of it all.</div>
@@ -619,7 +753,40 @@
         <div class="page-title">Something <span>Shines</span></div>
         <div class="page-subtitle">Beginning · Rising Action</div>
 
-        <div class="page-body">
+        <div class="page-body cf">
+          <svg class="page-illustration float-right" viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg" style="width:140px;height:100px;display:block;">
+            <defs>
+              <radialGradient id="sand2" cx="50%" cy="70%" r="60%"><stop offset="0%" stop-color="#F0D898"/><stop offset="100%" stop-color="#C8A050"/></radialGradient>
+              <radialGradient id="glow2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFACC" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFD040" stop-opacity="0"/></radialGradient>
+              <linearGradient id="keyGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E8E8E8"/><stop offset="40%" stop-color="#C0C0C0"/><stop offset="100%" stop-color="#909090"/></linearGradient>
+            </defs>
+            <!-- Sand background -->
+            <rect width="140" height="100" fill="url(#sand2)"/>
+            <!-- Sand ripple texture -->
+            <ellipse cx="70" cy="85" rx="65" ry="6" fill="#D4A848" opacity="0.3"/>
+            <ellipse cx="70" cy="75" rx="55" ry="4" fill="#D4A848" opacity="0.2"/>
+            <ellipse cx="70" cy="65" rx="45" ry="3" fill="#D4A848" opacity="0.15"/>
+            <!-- Glow behind key -->
+            <ellipse cx="70" cy="54" rx="30" ry="18" fill="url(#glow2)"/>
+            <!-- KEY - bow (round top) -->
+            <circle cx="70" cy="38" r="14" fill="none" stroke="url(#keyGrad)" stroke-width="5"/>
+            <circle cx="70" cy="38" r="7" fill="none" stroke="url(#keyGrad)" stroke-width="3"/>
+            <!-- KEY - shaft -->
+            <rect x="68" y="50" width="5" height="30" rx="2" fill="url(#keyGrad)"/>
+            <!-- KEY - teeth -->
+            <rect x="73" y="63" width="7" height="4" rx="1" fill="url(#keyGrad)"/>
+            <rect x="73" y="71" width="5" height="4" rx="1" fill="url(#keyGrad)"/>
+            <!-- Shimmer sparkles -->
+            <circle cx="62" cy="30" r="2" fill="#FFFFFF" opacity="0.8"/>
+            <circle cx="80" cy="34" r="1.5" fill="#FFFFFF" opacity="0.7"/>
+            <circle cx="68" cy="44" r="1" fill="#FFFFFF" opacity="0.9"/>
+            <!-- Extra shine lines -->
+            <line x1="58" y1="26" x2="55" y2="22" stroke="#FFE88A" stroke-width="1.5" opacity="0.8"/>
+            <line x1="84" y1="28" x2="88" y2="24" stroke="#FFE88A" stroke-width="1.5" opacity="0.8"/>
+            <line x1="70" y1="22" x2="70" y2="17" stroke="#FFE88A" stroke-width="1.5" opacity="0.7"/>
+            <!-- Shadow under key -->
+            <ellipse cx="72" cy="81" rx="10" ry="3" fill="#A07830" opacity="0.35"/>
+          </svg>
           <p class="dropcap">I am walking in the park when I spot something shining under the tree. I pick up a silver key and feel a strange tingle in my hand.</p>
           <div class="quote-box">"The key was cold, but somehow it felt like it had been waiting — waiting just for me."</div>
           <p>The silver surface catches the early morning light, throwing tiny reflections across the sand. Every instinct tells me this is no ordinary lost item. But before I can think further — a blur of feathers and speed changes everything.</p>
@@ -636,7 +803,45 @@
         <div class="page-title">The <span>Chase</span> Begins</div>
         <div class="page-subtitle">Middle · Conflict Peaks</div>
 
-        <div class="page-body">
+        <div class="page-body cf">
+          <svg class="page-illustration float-right" viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg" style="width:140px;height:100px;display:block;">
+            <defs>
+              <linearGradient id="skyb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B8DFF0"/><stop offset="100%" stop-color="#E8F4D8"/></linearGradient>
+              <radialGradient id="motionBlur" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+            </defs>
+            <!-- Sky -->
+            <rect width="140" height="100" fill="url(#skyb)"/>
+            <!-- Leaves / foliage hints at edges -->
+            <ellipse cx="10" cy="20" rx="22" ry="14" fill="#5A9040" opacity="0.5"/>
+            <ellipse cx="130" cy="75" rx="20" ry="16" fill="#4A8030" opacity="0.4"/>
+            <!-- Motion trail -->
+            <ellipse cx="55" cy="48" rx="28" ry="8" fill="#FFD040" opacity="0.12" transform="rotate(-20 55 48)"/>
+            <ellipse cx="48" cy="46" rx="18" ry="5" fill="#FF8040" opacity="0.1" transform="rotate(-20 48 46)"/>
+            <!-- BIRD BODY -->
+            <ellipse cx="88" cy="44" rx="18" ry="9" fill="#E84020" transform="rotate(-20 88 44)"/>
+            <!-- Head -->
+            <circle cx="102" cy="35" r="9" fill="#E84020"/>
+            <!-- Beak -->
+            <polygon points="111,34 120,36 111,38" fill="#FFB020"/>
+            <!-- Eye -->
+            <circle cx="106" cy="33" r="2.5" fill="#1A1A1A"/>
+            <circle cx="107" cy="32" r="1" fill="#FFFFFF"/>
+            <!-- Wing upper - spread wide, diving -->
+            <path d="M90,40 Q70,18 45,22 Q60,32 72,38 Z" fill="#FF6020"/>
+            <path d="M90,40 Q68,14 38,16 Q55,28 72,38 Z" fill="#FFB020" opacity="0.8"/>
+            <!-- Wing lower / secondary -->
+            <path d="M86,50 Q68,62 50,58 Q62,52 76,48 Z" fill="#FF4020" opacity="0.9"/>
+            <!-- Tail feathers -->
+            <path d="M72,47 Q58,56 52,68" stroke="#E84020" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M74,49 Q62,62 58,75" stroke="#FFB020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M70,45 Q54,52 46,62" stroke="#FF6020" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Speed lines -->
+            <line x1="44" y1="38" x2="28" y2="37" stroke="#C0C0C0" stroke-width="1" opacity="0.5"/>
+            <line x1="42" y1="44" x2="24" y2="43" stroke="#C0C0C0" stroke-width="1" opacity="0.4"/>
+            <line x1="46" y1="32" x2="32" y2="30" stroke="#C0C0C0" stroke-width="0.8" opacity="0.35"/>
+            <!-- Shine on head -->
+            <circle cx="99" cy="31" r="2" fill="#FFFFFF" opacity="0.4"/>
+          </svg>
           <p class="dropcap">A colourful bird suddenly dives at me! I run toward the garden gate to protect the key. I run into an old man who seems to know what the key is.</p>
         </div>
 
@@ -663,6 +868,59 @@
         <div class="chapter-tag">Chapter Four</div>
         <div class="page-title">The <span>Resolution</span></div>
         <div class="page-subtitle">Ending · Plot Arc</div>
+
+        <div class="illus-wrap">
+          <svg class="page-illustration" viewBox="0 0 620 100" xmlns="http://www.w3.org/2000/svg" style="height:108px;width:100%;display:block;">
+            <defs>
+              <linearGradient id="sunset4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF7020"/><stop offset="40%" stop-color="#FFB040"/><stop offset="75%" stop-color="#FFD880"/><stop offset="100%" stop-color="#C87820"/></linearGradient>
+              <radialGradient id="sunball" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFEE80"/><stop offset="60%" stop-color="#FFAA30"/><stop offset="100%" stop-color="#FF6010" stop-opacity="0"/></radialGradient>
+              <linearGradient id="silhouette4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A1008"/><stop offset="100%" stop-color="#2C1A08"/></linearGradient>
+            </defs>
+            <!-- Sky -->
+            <rect width="620" height="100" fill="url(#sunset4)"/>
+            <!-- Sun disc + halo -->
+            <ellipse cx="310" cy="58" rx="50" ry="50" fill="url(#sunball)" opacity="0.5"/>
+            <circle cx="310" cy="62" r="22" fill="#FFE860" opacity="0.95"/>
+            <!-- Horizon shimmer on ground -->
+            <rect x="0" y="74" width="620" height="26" fill="#8A4A10"/>
+            <ellipse cx="310" cy="75" rx="180" ry="8" fill="#C87830" opacity="0.5"/>
+            <!-- Distant dunes -->
+            <ellipse cx="100" cy="80" rx="140" ry="18" fill="#7A3A08" opacity="0.6"/>
+            <ellipse cx="530" cy="82" rx="120" ry="16" fill="#7A3A08" opacity="0.5"/>
+            <!-- Old man silhouette - centered slightly right -->
+            <!-- Body -->
+            <ellipse cx="340" cy="68" rx="7" ry="12" fill="url(#silhouette4)"/>
+            <!-- Head -->
+            <circle cx="340" cy="52" r="7" fill="#1A1008"/>
+            <!-- Kandura / robe - flowing -->
+            <path d="M333,60 Q326,78 324,86 L356,86 Q354,78 347,60 Z" fill="#1A1008"/>
+            <!-- Arm holding stick -->
+            <line x1="340" y1="62" x2="358" y2="74" stroke="#1A1008" stroke-width="3" stroke-linecap="round"/>
+            <!-- Walking stick -->
+            <line x1="358" y1="74" x2="364" y2="86" stroke="#2C1A08" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Other arm slightly out -->
+            <line x1="340" y1="62" x2="327" y2="70" stroke="#1A1008" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Ghutrah / headscarf suggestion -->
+            <path d="M334,49 Q340,44 346,49 Q344,55 340,58 Q336,55 334,49Z" fill="#150D04"/>
+            <!-- Long shadow on ground -->
+            <ellipse cx="365" cy="86" rx="22" ry="4" fill="#6A3008" opacity="0.5"/>
+            <!-- Left silhouette tree -->
+            <rect x="148" y="38" width="6" height="38" fill="#150D04"/>
+            <ellipse cx="151" cy="34" rx="20" ry="16" fill="#1C1008"/>
+            <!-- Right silhouette tree -->
+            <rect x="470" y="44" width="5" height="32" fill="#150D04"/>
+            <ellipse cx="472" cy="40" rx="16" ry="13" fill="#1C1008"/>
+            <!-- Small figure in distance -->
+            <rect x="248" y="72" width="3" height="10" fill="#150D04" opacity="0.7"/>
+            <circle cx="249" cy="70" r="3" fill="#150D04" opacity="0.7"/>
+            <!-- Light rays -->
+            <line x1="310" y1="62" x2="180" y2="20" stroke="#FFE880" stroke-width="1.5" opacity="0.2"/>
+            <line x1="310" y1="62" x2="440" y2="18" stroke="#FFE880" stroke-width="1.5" opacity="0.2"/>
+            <line x1="310" y1="62" x2="80" y2="50" stroke="#FFE880" stroke-width="1" opacity="0.15"/>
+            <line x1="310" y1="62" x2="540" y2="48" stroke="#FFE880" stroke-width="1" opacity="0.15"/>
+          </svg>
+          <div class="illus-caption">🌅 The Old Man · Keeper of Secrets</div>
+        </div>
 
         <div class="timeline">
           <div class="t-step">
@@ -699,7 +957,65 @@
         <div class="page-title"><span>Literary</span> Devices</div>
         <div class="page-subtitle">Techniques to Enrich Your Story</div>
 
-        <div class="page-body" style="font-size:14px">
+        <div class="page-body cf" style="font-size:14px">
+          <svg class="page-illustration float-right" viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg" style="width:140px;height:100px;display:block;">
+            <defs>
+              <linearGradient id="desk5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4A870"/><stop offset="100%" stop-color="#A07840"/></linearGradient>
+              <linearGradient id="wall5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F0E0C0"/><stop offset="100%" stop-color="#E0C898"/></linearGradient>
+              <radialGradient id="candleGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE080" stop-opacity="0.8"/><stop offset="100%" stop-color="#FF8020" stop-opacity="0"/></radialGradient>
+            </defs>
+            <!-- Wall -->
+            <rect width="140" height="100" fill="url(#wall5)"/>
+            <!-- Bookshelf on wall -->
+            <rect x="5" y="5" width="78" height="42" rx="2" fill="#8A6030" opacity="0.25"/>
+            <rect x="5" y="5" width="78" height="4" rx="1" fill="#7A5020" opacity="0.4"/>
+            <rect x="5" y="43" width="78" height="4" rx="1" fill="#7A5020" opacity="0.4"/>
+            <!-- Books on shelf row 1 -->
+            <rect x="9"  y="9"  width="8"  height="28" rx="1" fill="#C03020"/>
+            <rect x="18" y="11" width="6"  height="26" rx="1" fill="#2050A0"/>
+            <rect x="25" y="10" width="9"  height="27" rx="1" fill="#206030"/>
+            <rect x="35" y="9"  width="7"  height="28" rx="1" fill="#804010"/>
+            <rect x="43" y="12" width="6"  height="25" rx="1" fill="#702080"/>
+            <rect x="50" y="9"  width="8"  height="28" rx="1" fill="#A04020"/>
+            <rect x="59" y="10" width="7"  height="27" rx="1" fill="#305080"/>
+            <rect x="67" y="11" width="6"  height="26" rx="1" fill="#508020"/>
+            <!-- Book spines highlight -->
+            <rect x="9"  y="9"  width="2" height="28" fill="#FFFFFF" opacity="0.15" rx="1"/>
+            <rect x="25" y="10" width="2" height="27" fill="#FFFFFF" opacity="0.15" rx="1"/>
+            <rect x="50" y="9"  width="2" height="28" fill="#FFFFFF" opacity="0.15" rx="1"/>
+            <!-- Desk surface -->
+            <rect x="0" y="62" width="140" height="38" fill="url(#desk5)"/>
+            <rect x="0" y="62" width="140" height="4"  fill="#8A6030" opacity="0.5"/>
+            <!-- Parchment / open book on desk -->
+            <rect x="18" y="52" width="60" height="40" rx="3" fill="#FAECD0" transform="rotate(-3 48 72)"/>
+            <rect x="48" y="52" width="30" height="40" rx="2" fill="#F5E4C0" transform="rotate(-3 48 72)"/>
+            <!-- Writing lines on paper -->
+            <line x1="23" y1="63" x2="44" y2="62" stroke="#B09060" stroke-width="0.8" opacity="0.5"/>
+            <line x1="23" y1="67" x2="44" y2="66" stroke="#B09060" stroke-width="0.8" opacity="0.5"/>
+            <line x1="23" y1="71" x2="44" y2="70" stroke="#B09060" stroke-width="0.8" opacity="0.5"/>
+            <line x1="23" y1="75" x2="44" y2="74" stroke="#B09060" stroke-width="0.8" opacity="0.5"/>
+            <!-- Ink well -->
+            <ellipse cx="96" cy="68" rx="7" ry="5" fill="#1A1A2A"/>
+            <ellipse cx="96" cy="65" rx="7" ry="4" fill="#2A2A3A"/>
+            <ellipse cx="96" cy="64" rx="5" ry="2.5" fill="#111122"/>
+            <!-- Quill pen -->
+            <path d="M88,55 Q96,62 98,70" stroke="#D4A840" stroke-width="1.5" fill="none"/>
+            <path d="M88,55 Q82,50 78,46" stroke="#E8D060" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M88,55 Q85,49 83,44" stroke="#F0E080" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M88,55 Q91,48 90,43" stroke="#F8F0A0" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <!-- Candle -->
+            <rect x="112" y="52" width="7" height="20" rx="1" fill="#F5E8C0"/>
+            <rect x="113" y="50" width="5" height="4" rx="1" fill="#E8D8A0" opacity="0.7"/>
+            <!-- Wick -->
+            <line x1="115" y1="50" x2="115" y2="47" stroke="#4A3010" stroke-width="1"/>
+            <!-- Flame -->
+            <ellipse cx="115" cy="44" rx="4" ry="6" fill="url(#candleGlow)"/>
+            <ellipse cx="115" cy="45" rx="2.5" ry="4" fill="#FFD040" opacity="0.9"/>
+            <ellipse cx="115" cy="46" rx="1.5" ry="2.5" fill="#FFFFFF" opacity="0.7"/>
+            <!-- Rolled scroll -->
+            <ellipse cx="10" cy="66" rx="8" ry="5" fill="#F0D8A0" transform="rotate(-15 10 66)"/>
+            <rect x="4" y="63" width="12" height="6" rx="3" fill="#EDD090" transform="rotate(-15 10 66)"/>
+          </svg>
           <div class="ps-grid" style="grid-template-columns:1fr 1fr; gap:8px">
             <div class="char-card" style="text-align:left; padding:10px 12px">
               <div class="char-name">🔮 Foreshadowing</div>
@@ -730,8 +1046,56 @@
 
     <!-- PAGE 6: BACK COVER -->
     <div class="page" id="page-6" style="z-index:4; display:none">
-      <div class="cover-bg back-cover-bg" style="border-radius: 4px 18px 18px 4px;">
-        <div class="cover-content">
+      <div class="cover-bg back-cover-bg" style="border-radius: 4px 18px 18px 4px; overflow:hidden; position:relative;">
+        <!-- Back-cover SVG illustration - park path at dusk -->
+        <svg style="position:absolute;bottom:0;left:0;right:0;width:100%;height:190px;display:block;" viewBox="0 0 680 190" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dusk6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A2E10" stop-opacity="0"/><stop offset="50%" stop-color="#1A2E10" stop-opacity="0.6"/><stop offset="100%" stop-color="#0D1808" stop-opacity="1"/></linearGradient>
+            <linearGradient id="ground6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2A4020"/><stop offset="100%" stop-color="#1A2A10"/></linearGradient>
+            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D4E8C8" stop-opacity="0.6"/><stop offset="100%" stop-color="#8AB890" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- Ground -->
+          <rect x="0" y="100" width="680" height="90" fill="url(#ground6)"/>
+          <!-- Path receding to center -->
+          <polygon points="280,190 400,190 360,110 320,110" fill="#3A5828" opacity="0.7"/>
+          <polygon points="290,190 390,190 355,115 325,115" fill="#4A6830" opacity="0.5"/>
+          <!-- Path edge highlights -->
+          <line x1="280" y1="190" x2="320" y2="110" stroke="#5A7838" stroke-width="1.5" opacity="0.4"/>
+          <line x1="400" y1="190" x2="360" y2="110" stroke="#5A7838" stroke-width="1.5" opacity="0.4"/>
+          <!-- Tree line left side -->
+          <rect x="60"  y="50" width="10" height="90" fill="#1C2E10"/>
+          <ellipse cx="65"  cy="44" rx="32" ry="26" fill="#243818"/>
+          <ellipse cx="52"  cy="52" rx="22" ry="18" fill="#1E3014"/>
+          <rect x="140" y="58" width="8"  height="82" fill="#1C2E10"/>
+          <ellipse cx="144" cy="52" rx="26" ry="22" fill="#243818"/>
+          <rect x="210" y="66" width="7"  height="74" fill="#1C2E10"/>
+          <ellipse cx="213" cy="61" rx="22" ry="18" fill="#243818"/>
+          <rect x="260" y="72" width="6"  height="68" fill="#1C2E10"/>
+          <ellipse cx="263" cy="68" rx="18" ry="14" fill="#1E3014"/>
+          <!-- Tree line right side -->
+          <rect x="606" y="50" width="10" height="90" fill="#1C2E10"/>
+          <ellipse cx="611" cy="44" rx="32" ry="26" fill="#243818"/>
+          <rect x="528" y="58" width="8"  height="82" fill="#1C2E10"/>
+          <ellipse cx="532" cy="52" rx="26" ry="22" fill="#1E3014"/>
+          <rect x="462" y="66" width="7"  height="74" fill="#1C2E10"/>
+          <ellipse cx="465" cy="61" rx="22" ry="18" fill="#243818"/>
+          <rect x="414" y="72" width="6"  height="68" fill="#1C2E10"/>
+          <ellipse cx="417" cy="68" rx="18" ry="14" fill="#1E3014"/>
+          <!-- Moon + glow -->
+          <ellipse cx="340" cy="22" rx="44" ry="44" fill="url(#moonGlow)"/>
+          <circle  cx="340" cy="22" r="18" fill="#D8EECC" opacity="0.85"/>
+          <circle  cx="333" cy="18" r="5" fill="#C8E0B8" opacity="0.5"/>
+          <!-- Stars -->
+          <circle cx="120" cy="15" r="1.5" fill="#D4EAC0" opacity="0.8"/>
+          <circle cx="200" cy="8"  r="1.2" fill="#D4EAC0" opacity="0.6"/>
+          <circle cx="460" cy="12" r="1.5" fill="#D4EAC0" opacity="0.7"/>
+          <circle cx="560" cy="6"  r="1"   fill="#D4EAC0" opacity="0.5"/>
+          <circle cx="80"  cy="30" r="1"   fill="#D4EAC0" opacity="0.6"/>
+          <circle cx="590" cy="25" r="1.2" fill="#D4EAC0" opacity="0.7"/>
+          <!-- Gradient overlay to fade into cover dark bg at top -->
+          <rect width="680" height="190" fill="url(#dusk6)"/>
+        </svg>
+        <div class="cover-content" style="position:relative;z-index:3;">
           <div style="font-size:56px; margin-bottom:16px; animation: glow 2.5s ease-in-out infinite alternate">🌴</div>
           <div class="cover-label">End of Flipbook</div>
           <div class="cover-title" style="font-size:22px">Story Complete</div>
